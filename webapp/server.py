@@ -70,6 +70,9 @@ def make_server(host='127.0.0.1', port=8765, data=None):
             public = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
             valid = {public} if public else {'127.0.0.1:' + str(self.server.server_port), 'localhost:' + str(self.server.server_port)}
             require(host_header in valid, 'Invalid local host.')
+            # External links may open the public landing page.
+            if self.command == 'GET' and urlsplit(self.path).path in ('/', '/index.html'):
+                return
             origin = self.headers.get('Origin')
             require(not origin or origin == ('https://' if public else 'http://') + host_header, 'This action requires the same local website.')
             require(self.headers.get('Sec-Fetch-Site', '') not in ('cross-site',), 'Cross-site requests are not allowed.')

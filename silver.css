@@ -1,0 +1,2644 @@
+/* Platinum / graphite automotive theme. Semantic green/red remain for outcomes. */
+:root {
+  --bg: #090b0f;
+  --surface: #1b2028;
+  --fg: #f0f2f6;
+  --muted: #b2b8c2;
+  --faint: #8b94a1;
+  --mint: #eef3fc;
+  --green: #d1deee;
+  --line: #d3e0f024;
+  --radius: 19px;
+  --ease: cubic-bezier(0.2, 0.85, 0.2, 1);
+  color-scheme: dark;
+}
+body {
+  background: #090b0f url("/parknova/assets/silver-garage.png") center center/cover fixed;
+  font-size: 14px;
+}
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, #080a0ff5, #0d1118eb 48%, #080b10df);
+  pointer-events: none;
+}
+#atmosphere {
+  opacity: 0.24;
+  mix-blend-mode: screen;
+}
+.ambient-grid {
+  opacity: 0.1;
+  background-image:
+    linear-gradient(#d2e0f215 1px, transparent 1px),
+    linear-gradient(90deg, #d2e0f215 1px, transparent 1px);
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+}
+.page {
+  max-width: 1740px;
+  padding-top: 26px;
+}
+.sidebar {
+  background: linear-gradient(120deg, #262c35e6, #10141af5 50%, #0d1016f5);
+  border-color: #c2ccd32b;
+  box-shadow:
+    inset -1px 0 #eef4ff09,
+    10px 0 40px #0003;
+}
+.brand {
+  gap: 9px;
+}
+.brand-mark {
+  background: linear-gradient(
+    140deg,
+    #f1f4f9,
+    #8c939f 38%,
+    #292e39 48%,
+    #bbc4d1 70%,
+    #5b626e
+  );
+  color: #11161d;
+  text-shadow: 0 1px #f7faffc9;
+  border: 1px solid #d7e1f282;
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    0 0 18px #a4c2ec1c;
+  font-style: italic;
+  font-weight: 800;
+  border-radius: 9px;
+}
+.brand-mark:after {
+  background: #222b37;
+}
+.brand strong {
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.015em;
+}
+.brand small {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: #aeb8c5;
+}
+.workspace-label {
+  color: #788391;
+  margin-top: 30px;
+}
+.nav-item {
+  font-size: 12px;
+  color: #aeb8c7;
+  padding: 11px;
+}
+.nav-item > .icon {
+  background:
+    linear-gradient(#d5e0ef19, #171f2b44),
+    url("/parknova/assets/silver-garage.png") 80% 55%/100px auto;
+  border: 1px solid #cdd8e530;
+  padding: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: #f0f5fd;
+  filter: drop-shadow(0 0 3px #d7e8ff18);
+}
+.nav-item.active {
+  color: #f6f9ff;
+  background: linear-gradient(120deg, #dce8fa35, #7f94b119 55%, #c4d4f01c);
+  border-color: #e5efff61;
+  box-shadow:
+    inset 0 1px 1px #f5faff2b,
+    0 0 calc(8px + var(--pulse) * 12px) #bdcde719;
+}
+.nav-item.active:before {
+  background: #eaf3ff;
+  box-shadow: 0 0 14px #d5e8ff;
+}
+.nav-item:hover {
+  background: #d2deef15;
+}
+.system-note {
+  background: linear-gradient(120deg, #c1d2ed0f, #10172080);
+  border-color: #cbd6e62b;
+}
+.system-note .eyebrow {
+  color: #dde7f6;
+}
+.live-dot {
+  background: #c9e6ef;
+  box-shadow: 0 0 calc(4px + var(--pulse) * 9px) #adcee4;
+}
+.avatar {
+  background: linear-gradient(140deg, #f0f3f8, #7c899c);
+  color: #121824;
+  box-shadow: inset 0 1px 2px #fff9;
+}
+.topbar {
+  background: linear-gradient(180deg, #151b24e6, #0a1019bd);
+  border-color: #c9d7eb2a;
+  backdrop-filter: blur(18px);
+}
+.topbar .icon {
+  color: #c0cad9;
+}
+.breadcrumb span {
+  color: #e1e7ef;
+}
+.eyebrow {
+  color: #c5d5e9;
+  letter-spacing: 0.16em;
+  font-size: 10px;
+}
+.glass {
+  border-color: #ccd9ec42;
+  background:
+    linear-gradient(125deg, #e5effc13, #5362760b 36%, #d4e5ff08), #151b24d4;
+  box-shadow:
+    inset 0 1px 1px #f1f7ff2b,
+    0 8px 25px #0004,
+    0 0 20px rgb(207 228 255 / calc(var(--pulse) * 0.015));
+  backdrop-filter: blur(22px) saturate(0.7);
+}
+.glass:hover {
+  border-color: #e1edff70;
+  box-shadow:
+    inset 0 1px #f2f7ff3b,
+    0 14px 35px #0004,
+    0 0 26px rgb(207 228 255 / calc(0.012 + var(--pulse) * 0.025));
+}
+.glass:before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    #e6efff17,
+    transparent 65%
+  );
+}
+.btn {
+  border-radius: 10px;
+  color: #e5edf8;
+  border-color: #b6c8e547;
+  background: linear-gradient(180deg, #a8bdd51c, #303d510f);
+  box-shadow: inset 0 1px #eff7ff13;
+  font-size: 11px;
+  min-height: 40px;
+}
+.btn:hover {
+  background: linear-gradient(#d4e2f72e, #778ba817);
+  border-color: #e4eeff80;
+  box-shadow: 0 0 calc(10px + var(--pulse) * 10px) #d8e8ff24;
+}
+.btn.primary {
+  color: #101722;
+  background: linear-gradient(
+    180deg,
+    #f2f6fc 0%,
+    #b6c0cf 38%,
+    #8995a8 52%,
+    #c9d3e1 100%
+  );
+  border: 1px solid #e3edffb2;
+  text-shadow: 0 1px #eef7ff66;
+  box-shadow:
+    inset 0 2px 2px #fff7,
+    inset 0 -2px 4px #33465e60,
+    0 0 15px #d5e7ff20;
+  font-weight: 600;
+}
+.btn.primary:hover {
+  background: linear-gradient(#fff, #b4c3d8 46%, #8f9eb4 53%, #e4edfb);
+  border-color: #f9fcff;
+  box-shadow: 0 0 24px #d3e6ff40;
+}
+.btn.subtle {
+  background: linear-gradient(180deg, #c4d2e918, #34425217);
+  border-color: #d4e1f43b;
+}
+.btn.danger {
+  color: #ffb2b8;
+  border-color: #eb8c995c;
+}
+.text-button {
+  color: #d0dded;
+}
+.text-button:hover {
+  color: #fff;
+}
+.badge {
+  border-radius: 6px;
+  background: linear-gradient(#d6e6fa10, #a4bcda07);
+  color: #d8e4f4;
+  border-color: #d3e4fd26;
+}
+.badge.amber {
+  color: #eacb94;
+  border-color: #ddbb744a;
+  background: #d5b56811;
+}
+.badge.red {
+  color: #ff9ba3;
+  border-color: #f3919c65;
+  background: radial-gradient(ellipse, #f4778625, #862f3817);
+  box-shadow: 0 0 12px #ff6e7e16;
+}
+.badge.blue {
+  color: #bfdbf5;
+  background: #abc9e610;
+}
+.badge.neutral {
+  color: #b6c2d2;
+  border-color: #afc5e01e;
+}
+.round-icon {
+  border-radius: 10px;
+  background:
+    linear-gradient(#c8d9f421, #1d293b66),
+    url("/parknova/assets/silver-garage.png") 75% center/150px;
+  border-color: #c9dbf14a;
+  color: #e8f1ff;
+}
+.round-icon .icon {
+  filter: drop-shadow(0 0 4px #d8e9ff33);
+}
+.bar {
+  background: #bdcee812;
+}
+.bar > span {
+  background: linear-gradient(90deg, #788da9, #d8e9fc);
+  box-shadow: 0 0 12px #bddbff33;
+}
+.stat {
+  min-height: 115px;
+  background:
+    linear-gradient(130deg, #b8c8de16, #0d1420c4),
+    url("/parknova/assets/silver-garage.png") 70% 60% / cover;
+}
+.stat-top {
+  font-size: 11px;
+}
+.stat-value {
+  font-size: 31px;
+}
+.stat-top .icon {
+  color: #dbe7f8;
+}
+.stat-value small {
+  color: #a3aebf;
+  font-size: 10px;
+}
+.help-note {
+  background: #cbdcf00b;
+  border-color: #cddbf129;
+  color: #b7c4d4;
+}
+.help-note strong {
+  color: #f0f5fd;
+}
+.help-note .icon {
+  color: #d7e7ff;
+}
+.field input,
+.field select,
+.field textarea,
+input.search {
+  background: linear-gradient(#101720d9, #141b25ed);
+  border-color: #d6e0ee35;
+  color: #e4ecf7;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+input.search:focus {
+  border-color: #d9eaff98;
+  box-shadow: 0 0 0 3px #cbddf310;
+}
+.field input::placeholder,
+.field textarea::placeholder,
+input.search::placeholder {
+  color: #728198;
+}
+.field small {
+  color: #94a3b8;
+}
+.field input[type="file"]::file-selector-button {
+  background: linear-gradient(#d3deed, #8999ae);
+  color: #101820;
+}
+.field select option {
+  background: #17202c;
+}
+.table-wrap {
+  background: #141b25df;
+  border-color: #c9d9ef40;
+}
+th {
+  background: linear-gradient(#9caac126, #4b586b15);
+  font-size: 10px;
+  color: #e1e8f2;
+  border-bottom-color: #c3d5ed3b;
+}
+td {
+  color: #d0d9e6;
+  font-size: 12px;
+}
+.table-wrap tbody tr:hover {
+  background: #b6cbea09;
+}
+.digital-card {
+  background:
+    linear-gradient(130deg, #ccd6e32d, #3e4b6090 45%, #d0def11c),
+    url("/parknova/assets/silver-garage.png") 80% 55% / cover;
+  border-color: #d9e7fd68;
+  box-shadow:
+    inset 0 1px #fff6,
+    inset 0 -1px #b4c2d933,
+    0 8px 25px #0005;
+}
+.digital-card:after {
+  border-color: #e1ecfa33;
+  box-shadow:
+    0 0 0 20px #d4e2f306,
+    0 0 0 40px #d4e2f305,
+    0 0 0 60px #d4e2f304;
+}
+.card-top,
+.card-bottom {
+  color: #cbd8e9;
+}
+.card-chip {
+  background: linear-gradient(130deg, #f0f3efb3, #929a9f66, #dde7e7a0);
+  border-color: #edf4f9aa;
+}
+.card-title {
+  font-size: 22px;
+  letter-spacing: 0.035em;
+  text-shadow: 0 1px 6px #000;
+}
+.quick-action {
+  background: linear-gradient(#c6d8f00b, #a3bad508);
+  border-color: #d7e2f02b;
+}
+.quick-action:hover {
+  background: #ccdcf11b;
+  border-color: #e2eeff61;
+}
+.quick-action .icon {
+  color: #e1eafb;
+}
+.auto-icon {
+  width: 42px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(100deg, #0b1222aa, #6e8daa22),
+    url("/parknova/assets/silver-garage.png") 78% 58%/140px;
+  border: 1px solid #cad9eb59;
+  border-radius: 8px;
+}
+.activity-item {
+  border-color: #d2e0f41c;
+}
+.footer {
+  border-color: #c8d9ed29;
+  color: #96a6bb;
+}
+.login-story h1 em {
+  color: #d5e0ef;
+  text-shadow: 0 0 38px #dceaff20;
+}
+.login-story > p {
+  color: #b5c1d2;
+}
+.login-card {
+  background: linear-gradient(125deg, #d5e1f424, #242e3de3 45%, #101721ef);
+  box-shadow:
+    inset 0 1px #fff5,
+    0 25px 90px #0007;
+}
+.login-story .brand strong {
+  font-size: 16px;
+}
+.login-story .brand {
+  padding: 10px 15px 10px 0;
+}
+.login:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #090e16e0, #0d17256b 55%, #090e16a8),
+    url("/parknova/assets/silver-garage.png") 64% center/cover;
+}
+.login-story h1 {
+  font-size: clamp(45px, 5.2vw, 75px);
+}
+.login-orbit {
+  background: radial-gradient(ellipse, #d7e5fa08, transparent);
+}
+.orbit-ring {
+  border-color: #d2e2f742;
+}
+.orbit-label {
+  background: linear-gradient(#c9dcf329, #34445a29);
+  border-color: #dceaff68;
+  color: #edf4ff;
+}
+.orbit-label .icon {
+  color: #eaf2ff;
+}
+.orbit-canvas {
+  filter: grayscale(1);
+}
+.demo-account {
+  border-color: #c3d4ec34;
+  background: linear-gradient(#cadbf311, #1b273b66);
+  color: #b9c7da;
+}
+.demo-account:hover {
+  color: #fff;
+  background: #d5e3f527;
+}
+.login-footnote {
+  color: #98a9bf;
+}
+.login-bottom {
+  color: #9daec5;
+}
+.form-error {
+  color: #ffadb4;
+  background: #ff5b7013;
+  border-color: #f68d9a4d;
+}
+dialog {
+  background: linear-gradient(135deg, #354255f5, #17212ffb 45%, #111924fc);
+  border-color: #dceaff70;
+  box-shadow:
+    inset 0 1px #f1f8ff55,
+    0 35px 130px #000b;
+}
+.toast {
+  background: #253345f5;
+  border-color: #d3e8ff7a;
+  box-shadow:
+    inset 0 1px #fff3,
+    0 10px 35px #0006;
+}
+.toast.error {
+  background: #3a252df5;
+  border-color: #ff9aaf77;
+}
+.toast .icon {
+  color: #ddedff;
+}
+.empty {
+  background: linear-gradient(#d4e5fb08, #d1dff604);
+  border-color: #d6e5fa36;
+}
+.source-output,
+.report-output {
+  background: #07111dbf;
+  color: #d1e0f5;
+  border-color: #c5d8ee40;
+}
+.source-note {
+  color: #a2afc2;
+}
+.gate-base {
+  background: linear-gradient(90deg, #4b5564, #d3deed, #6f7f95);
+  border-color: #e7f1ff77;
+}
+.gate-arm {
+  background: repeating-linear-gradient(
+    90deg,
+    #d0dae8 0px,
+    #d0dae8 18px,
+    #3f4f65 18px,
+    #3f4f65 36px
+  );
+}
+.gate-diagram {
+  background:
+    linear-gradient(0deg, #1b273499, #15223666),
+    url("/parknova/assets/silver-garage.png") center/cover;
+  border-color: #d4e5fa38;
+}
+.spot {
+  color: #d1e5fa;
+  border-color: #c1d5ef5e;
+  background: #c8e1fb08;
+}
+.spot.occupied {
+  color: #e7a4ad;
+  border-color: #d18b9740;
+  background: #dc899409;
+}
+.chip.active {
+  background: #c6dbf526;
+  border-color: #dceaff72;
+  color: #f5f9ff;
+}
+.palette-box {
+  background: #202c3df5;
+  border-color: #e4efff6d;
+}
+.palette-item:hover,
+.palette-item:focus {
+  background: #c8ddf324;
+  color: #fff;
+}
+.test-list {
+  background: #182231c9;
+  border-color: #d1e2f646;
+}
+.progress-ring {
+  stroke: #d9eaff !important;
+}
+.test-row,
+.toggle-row,
+.notification-card {
+  border-color: #d7e4f321;
+}
+.test-row:hover {
+  background: #d6e4fa08;
+}
+/* Cinematic photographic headers */
+.auto-hero {
+  position: relative;
+  min-height: 236px;
+  border: 1px solid #d4e2f54a;
+  border-radius: 19px;
+  overflow: hidden;
+  margin-bottom: 23px;
+  background:
+    linear-gradient(90deg, #0c121df0 0%, #131c2bce 38%, #14213330 70%),
+    url("/parknova/assets/silver-garage.png") 70% 56% / cover;
+  box-shadow:
+    inset 0 1px #f7fbff4a,
+    0 12px 40px #0004;
+}
+.auto-hero:after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  height: 1px;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, #eff6ff80, transparent);
+  box-shadow: 0 0 calc(6px + var(--pulse) * 14px) #c1ddff80;
+  pointer-events: none;
+}
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, #0c141edb, transparent 45%),
+    radial-gradient(ellipse at 75% 100%, #b6d5ff1c, transparent 70%);
+}
+.auto-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 31px 34px;
+  max-width: 780px;
+}
+.auto-hero h1 {
+  font-weight: 600;
+  font-size: 38px;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 15px #0009;
+}
+.auto-hero p {
+  max-width: 480px;
+  margin-top: 12px;
+  line-height: 1.8;
+  font-size: 12px;
+  color: #c5d3e5;
+  border-left: 2px solid #b5d8f6;
+  padding-left: 13px;
+}
+.chrome-dot {
+  width: 6px;
+  height: 6px;
+  display: inline-block;
+  background: #e7f3ff;
+  border-radius: 50%;
+  box-shadow: 0 0 calc(7px + var(--pulse) * 9px) #c2e5ff;
+}
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.hero-stamp {
+  position: absolute;
+  right: 34px;
+  bottom: 28px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  filter: drop-shadow(0 2px 10px #000);
+  opacity: 0.8;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  font-weight: 600;
+}
+.hero-stamp small {
+  font-size: 6px;
+  letter-spacing: 0.2em;
+}
+.hero-stamp-p {
+  font-size: 65px;
+  line-height: 1;
+  font-weight: 900;
+  font-style: italic;
+  color: #dde7f6;
+  text-shadow:
+    1px 1px #fff,
+    -2px -1px #3c4b5e,
+    2px 4px #0a1322;
+}
+.map-hero {
+  min-height: 203px;
+}
+.map-hero .auto-hero-content {
+  max-width: 770px;
+}
+.auto-stats {
+  gap: 16px;
+  margin-bottom: 23px;
+}
+.auto-overview-bottom {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+  margin-top: 23px;
+}
+.auto-permit .digital-card {
+  min-height: 155px;
+}
+.auto-permit .card-chip {
+  margin-top: 12px;
+}
+.auto-permit .record-actions {
+  padding-top: 13px;
+  margin-top: 13px;
+}
+.auto-permit .record-actions .btn {
+  width: 100%;
+}
+/* Interactive parking game scene */
+.parking-world {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 42%, #1b2b42d9, #0b111bea 78%);
+  border-color: #d2e5ff5e;
+  border-radius: 20px;
+  min-height: 625px;
+  isolation: isolate;
+}
+.world-header {
+  position: absolute;
+  z-index: 3;
+  left: 26px;
+  right: 26px;
+  top: 23px;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 15px;
+  pointer-events: none;
+}
+.world-header .eyebrow {
+  font-size: 9px;
+  margin-bottom: 9px;
+  color: #b5c6dc;
+}
+.world-header h2 {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+.world-header .badge {
+  background: #152131d9;
+  backdrop-filter: blur(12px);
+}
+.world-canvas {
+  height: 465px;
+  position: relative;
+  width: 100%;
+  touch-action: none;
+}
+.world-canvas > canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  outline: none;
+}
+.world-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 11px;
+  font-size: 12px;
+  color: #c5d7ed;
+  background: radial-gradient(ellipse, #202e43a8, transparent);
+  pointer-events: none;
+}
+.world-loading span {
+  font-size: 10px;
+  color: #8fa6c0;
+}
+.world-loading .loading-steering {
+  font-size: 38px;
+  animation: steering 3s linear infinite;
+  color: #cfe5ff;
+}
+.world-ready .world-loading {
+  display: none;
+}
+.world-fallback .world-loading {
+  padding: 60px;
+  text-align: center;
+}
+.world-instructions {
+  position: absolute;
+  left: 27px;
+  top: 99px;
+  color: #859bb7;
+  font-size: 9px;
+  pointer-events: none;
+}
+.world-instructions span {
+  padding: 0 7px;
+  color: #d2e6ff;
+}
+.world-compass {
+  position: absolute;
+  right: 29px;
+  top: 89px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: #b9cde6;
+  font-size: 9px;
+}
+.world-compass i {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-bottom: 12px solid #d2e5ff;
+  margin-top: 5px;
+  filter: drop-shadow(0 0 5px #c4e1ff55);
+}
+.world-tools {
+  position: absolute;
+  right: 20px;
+  top: 170px;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: #1b2738a1;
+  border: 1px solid #bdcee23f;
+  border-radius: 10px;
+  backdrop-filter: blur(14px);
+}
+.world-tools button {
+  width: 31px;
+  height: 31px;
+  color: #d8e9ff;
+  font-size: 20px;
+  border-radius: 6px;
+}
+.world-tools .icon {
+  width: 15px;
+  height: 15px;
+}
+.world-focus {
+  position: absolute;
+  left: 22px;
+  bottom: 146px;
+  right: 22px;
+  z-index: 4;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 17px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #273448d4, #131f31c9);
+  backdrop-filter: blur(18px);
+  border-color: #d9e9ff4a;
+}
+.world-focus .eyebrow {
+  font-size: 7px;
+  margin: 0 0 4px;
+  color: #8fa6c3;
+}
+.world-focus h3 {
+  font-size: 16px;
+  font-weight: 550;
+  color: #ecf4ff;
+}
+.world-focus p {
+  font-size: 10px;
+  margin-top: 4px;
+  color: #a6bcd8;
+}
+.world-focus .btn {
+  font-size: 10px;
+}
+.world-zones {
+  padding: 12px 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  position: relative;
+  z-index: 4;
+  border-top: 1px solid #c2d4ed1b;
+  background: #101a28b8;
+}
+.zone-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  color: #b9c9de;
+  background: linear-gradient(#cbddf511, #0e1b2a55);
+  border: 1px solid #bbd0e832;
+  border-radius: 9px;
+  text-align: left;
+  transition: all 0.3s;
+}
+.zone-switch:hover,
+.zone-switch[aria-pressed="true"] {
+  color: #f2f8ff;
+  border-color: #d9ecff8a;
+  background: linear-gradient(#d2e5ff34, #849ebb17);
+  box-shadow:
+    inset 0 1px #eff8ff55,
+    0 0 14px #b9dcff16;
+  transform: translateY(-2px);
+}
+.zone-index {
+  font-size: 10px;
+  color: #819bb9;
+  padding-right: 9px;
+  border-right: 1px solid #c6dff431;
+}
+.zone-switch strong {
+  font-size: 10px;
+  font-weight: 550;
+  display: block;
+}
+.zone-switch small {
+  font-size: 8px;
+  display: block;
+  margin-top: 4px;
+  color: #8fa7c6;
+}
+.zone-state {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #bfe1f7;
+  box-shadow: 0 0 8px #caeaff88;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.zone-state.full {
+  background: #e58b97;
+  box-shadow: 0 0 8px #e58b9744;
+}
+.world-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 22px 13px;
+  color: #7f97b5;
+  font-size: 8px;
+  background: #0e1825c2;
+}
+.world-legend {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.world-legend i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d7e6ef;
+  margin-right: 5px;
+}
+.world-legend i.occupied {
+  background: #e07373;
+}
+.world-legend i.reserved {
+  background: #d1ab6b;
+}
+.world-foot .text-button {
+  font-size: 8px;
+  white-space: nowrap;
+}
+.world-bay-detail {
+  position: absolute;
+  right: 65px;
+  top: 130px;
+  z-index: 7;
+  width: 235px;
+  padding: 20px;
+  background: #1c2b41eb;
+  border-radius: 13px;
+}
+.world-bay-detail[hidden] {
+  display: none;
+}
+.world-bay-detail p {
+  font-size: 11px;
+  color: #b5c8e3;
+  margin: 10px 0;
+}
+.world-bay-detail h3 {
+  font-size: 22px;
+}
+.world-bay-detail .eyebrow {
+  font-size: 8px;
+}
+.world-detail-close {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+}
+.world-bay-detail .record-actions {
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.world-bay-detail .btn {
+  font-size: 9px;
+}
+/* Violations and payments: real records in the supplied reference's composition. */
+.payments-hero {
+  min-height: 184px;
+  margin-bottom: 18px;
+  background-position: 72% 52%;
+}
+.payments-hero .auto-hero-content {
+  padding: 25px 30px;
+}
+.payments-hero h1 {
+  font-size: 34px;
+}
+.payments-hero p {
+  max-width: 490px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+.payments-hero .hero-stamp {
+  right: 28px;
+  bottom: 37px;
+}
+.payments-layout {
+  display: grid;
+  grid-template-columns: 255px minmax(0, 1fr);
+  gap: 18px;
+}
+.payments-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-self: start;
+}
+.violation-summary {
+  padding: 19px 16px;
+  border-radius: 16px;
+}
+.violation-summary h2 {
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.violation-summary h2 .icon {
+  width: 22px;
+  height: 22px;
+}
+.summary-balance {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr;
+  background: linear-gradient(125deg, #c9d8eb19, #1d293924);
+  border: 1px solid #b4c7e13d;
+  border-radius: 11px;
+  padding: 16px 10px;
+  margin: 18px 0;
+  box-shadow: inset 0 1px #d5e9ff1f;
+}
+.summary-balance > div {
+  text-align: center;
+  min-width: 0;
+}
+.summary-balance > div + div {
+  border-left: 1px solid #e2effa69;
+}
+.summary-balance strong {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  display: block;
+  white-space: nowrap;
+}
+.summary-balance strong small {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.summary-balance span {
+  font-size: 9px;
+  color: #bdc9d9;
+  display: block;
+  margin-top: 2px;
+}
+.violation-summary > .btn {
+  width: 100%;
+  justify-content: space-between;
+  font-size: 11px;
+  min-height: 43px;
+}
+.violation-summary > p {
+  font-size: 8px;
+  color: #8eabc9;
+  margin-top: 12px;
+  text-align: center;
+}
+.payment-tabs {
+  padding: 10px 12px;
+  border-radius: 15px;
+}
+.payment-tab {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 16px 11px;
+  font-size: 12px;
+  color: #c9d7e9;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #d6e6f71c;
+  text-align: left;
+  border-radius: 0;
+}
+.payment-tab:last-child {
+  border-bottom: 0;
+}
+.payment-tab .icon {
+  width: 22px;
+  height: 22px;
+}
+.payment-tab.active {
+  color: #101925;
+  background: linear-gradient(#e9f0f9, #8f9fb7 52%, #c4d2e6);
+  border: 1px solid #f2f7ffc7;
+  border-radius: 8px;
+  box-shadow:
+    0 0 16px #c2deff2a,
+    inset 0 1px #fff7;
+  font-weight: 600;
+}
+.payment-tab:hover:not(.active) {
+  color: white;
+  background: #d2e2f511;
+  border-radius: 8px;
+}
+.payment-assurance {
+  padding: 17px;
+  display: flex;
+  gap: 12px;
+  font-size: 10px;
+  color: #d0def2;
+  border-radius: 13px;
+}
+.payment-assurance > .icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.payment-assurance small {
+  display: block;
+  font-size: 8px;
+  color: #8fa6c2;
+  line-height: 1.8;
+  margin-top: 5px;
+}
+.payments-body {
+  min-width: 0;
+}
+.violation-main {
+  overflow: hidden;
+  border-radius: 16px;
+}
+.violation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 19px;
+  border-bottom: 1px solid #cbdcf22e;
+  background: linear-gradient(#bccfe315, #14213105);
+}
+.violation-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  font-weight: 550;
+}
+.violation-heading h2 span {
+  color: #c4d3e5;
+}
+.violation-heading h2 .icon {
+  width: 25px;
+  height: 25px;
+}
+.status-filter {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #cadcf366;
+  padding: 8px 10px;
+  background: linear-gradient(#c7daef1b, #21314655);
+  border-radius: 8px;
+  box-shadow: inset 0 1px #ecf8ff22;
+  color: #d7e5f8;
+}
+.status-filter .icon {
+  width: 14px;
+  height: 14px;
+}
+.status-filter select {
+  background: transparent;
+  border: 0;
+  font-size: 10px;
+  color: inherit;
+  outline: 0;
+  max-width: 115px;
+}
+.status-filter option {
+  background: #1b2a40;
+}
+.violation-table-scroll {
+  overflow-x: auto;
+}
+.violation-table {
+  font-size: 11px;
+  min-width: 840px;
+}
+.violation-table th {
+  padding: 14px 13px;
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+  color: #d8e4f4;
+  background: linear-gradient(#b7c7dd14, #647c9c0d);
+}
+.violation-table td {
+  padding: 17px 12px;
+  font-size: 10px;
+  border-color: #c8dcef2b;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.violation-table td:nth-child(4),
+.violation-table td:nth-child(5) {
+  white-space: normal;
+  min-width: 102px;
+  line-height: 1.6;
+}
+.violation-table td > .icon {
+  width: 12px;
+  height: 12px;
+  vertical-align: middle;
+  margin-right: 5px;
+  color: #d0e2f8;
+}
+.violation-table small {
+  font-size: 8px;
+  color: #99acc5;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+.violation-type {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 170px;
+}
+.violation-type strong {
+  font-size: 11px;
+  font-weight: 550;
+  white-space: normal;
+  max-width: 165px;
+  display: block;
+}
+.citation-symbol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 2px solid #e9909c;
+  color: #ffbec7;
+  width: 32px;
+  height: 32px;
+  background: #de8a9614;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px #e7758715;
+}
+.citation-symbol .icon {
+  width: 20px;
+  height: 20px;
+}
+.citation-symbol.violet {
+  border-color: #b0a3eb;
+  color: #d5cdf7;
+}
+.evidence-image {
+  position: relative;
+  width: 99px;
+  height: 55px;
+  display: block;
+  border: 1px solid #d3e4f98c;
+  border-radius: 7px;
+  overflow: hidden;
+  background: url("/parknova/assets/silver-garage.png") center/cover;
+  box-shadow: 0 0 10px #d2e9ff19;
+}
+.evidence-image:after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #d8eaff33;
+  border-radius: 4px;
+}
+.evidence-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.evidence-image span {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  background: #122036a8;
+  border-radius: 4px;
+  padding: 1px 4px;
+  z-index: 2;
+}
+.evidence-image .icon {
+  width: 12px;
+  height: 12px;
+}
+.amount {
+  white-space: nowrap;
+  font-size: 10px !important;
+  letter-spacing: -0.01em;
+}
+.amount strong {
+  font-size: 14px;
+  font-weight: 650;
+}
+.fine-actions {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 100px;
+}
+.fine-actions .btn {
+  font-size: 9px;
+  min-height: 32px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+.fine-actions .icon {
+  width: 13px;
+  height: 13px;
+}
+.violation-table .badge {
+  font-size: 9px;
+  padding: 5px 8px;
+}
+.violation-table .badge:before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+.payment-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 18px;
+}
+.payment-feature {
+  min-height: 205px;
+  padding: 22px;
+  overflow: hidden;
+  position: relative;
+  border-radius: 16px;
+  background:
+    linear-gradient(120deg, #b8cee021, #203046b8 48%, #acc1dc14),
+    url("/parknova/assets/silver-garage.png") center/cover;
+}
+.payment-feature h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 550;
+}
+.payment-feature h2 .icon {
+  width: 25px;
+  height: 25px;
+}
+.payment-feature p {
+  font-size: 10px;
+  color: #bdcce0;
+  max-width: 220px;
+  margin: 9px 0 17px;
+  line-height: 1.8;
+}
+.payment-feature > div:first-child {
+  position: relative;
+  z-index: 2;
+}
+.payment-method-badges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-width: 220px;
+  margin: 14px 0;
+}
+.payment-method-badges span {
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  font-weight: 600;
+  border: 1px solid #cfe0f971;
+  background: linear-gradient(#b5cee522, #1f314977);
+  padding: 7px 10px;
+  border-radius: 5px;
+  box-shadow: inset 0 1px #fff2;
+}
+.payment-method-badges .sandbox-label {
+  font-size: 7px;
+  letter-spacing: 0.03em;
+  color: #97b0cf;
+  font-weight: 450;
+  border-color: #c9dff135;
+}
+.premium-bank-card {
+  position: absolute;
+  z-index: 1;
+  right: -18px;
+  bottom: 29px;
+  width: 175px;
+  height: 111px;
+  border-radius: 12px;
+  border: 1px solid #e2efffd1;
+  background: linear-gradient(
+    135deg,
+    #d9e6f470,
+    #27364cdc 30%,
+    #485e7ac4 65%,
+    #b4cdeb65
+  );
+  transform: rotate(-13deg) skewY(-4deg);
+  box-shadow:
+    inset 0 1px #fff8,
+    0 0 20px #b5e7ff66,
+    0 10px 30px #0008;
+  padding: 13px 15px;
+  color: #ebf6ff;
+}
+.premium-bank-card > span {
+  font-size: 6px;
+  letter-spacing: 0.17em;
+}
+.premium-bank-card .card-chip {
+  margin-top: 9px;
+  width: 23px;
+  height: 17px;
+}
+.premium-bank-card strong {
+  font: 8px Consolas;
+  display: block;
+  margin-top: 7px;
+}
+.premium-bank-card small {
+  font-size: 5px;
+  display: block;
+  margin-top: 5px;
+  letter-spacing: 0.14em;
+}
+.premium-bank-card > i {
+  position: absolute;
+  right: 17px;
+  top: 10px;
+  font-size: 32px;
+  font-weight: 800;
+}
+.secure-payment > div:first-child {
+  max-width: 75%;
+}
+.dispute-feature p {
+  max-width: 230px;
+}
+.dispute-feature > .btn {
+  max-width: 240px;
+}
+.dispute-photos {
+  position: absolute !important;
+  right: -8px;
+  bottom: 24px;
+  width: 126px;
+  height: 118px;
+  z-index: 1 !important;
+}
+.dispute-photos span {
+  position: absolute;
+  width: 104px;
+  height: 78px;
+  border: 2px solid #d9e7ffad;
+  border-radius: 6px;
+  box-shadow: 0 0 17px #b6a6eb55;
+  background:
+    linear-gradient(#789cce11, #0a142922),
+    url("/parknova/assets/silver-garage.png") 65% center/cover;
+  transform: rotate(9deg);
+  right: 5px;
+  bottom: 7px;
+}
+.dispute-photos span:first-child {
+  transform: rotate(-12deg);
+  right: 29px;
+  bottom: 30px;
+  opacity: 0.6;
+}
+.dispute-photos i {
+  position: absolute;
+  bottom: 0;
+  right: 3px;
+  border: 1px solid #e4e9ff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: #e7e6ff;
+  background: #555079a1;
+  box-shadow: 0 0 18px #c5b6ff7d;
+}
+.dispute-photos i .icon {
+  width: 19px;
+  height: 19px;
+}
+/* Real camera / local OCR capture stage */
+.camera-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr);
+  gap: 21px;
+  align-items: start;
+}
+.camera-panel {
+  overflow: hidden;
+}
+.camera-panel-header {
+  padding: 18px 21px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #cbdff534;
+}
+.camera-panel-header h2 {
+  font-size: 18px;
+}
+.camera-panel-header .badge {
+  font-size: 8px;
+}
+.camera-stage {
+  position: relative;
+  aspect-ratio: 16/10;
+  background: #03070c;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+}
+.camera-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.camera-stage video {
+  display: none;
+}
+.camera-stage:after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #d5ebff2a;
+  border-radius: 4px;
+  pointer-events: none;
+  box-shadow: inset 0 0 90px #01071055;
+}
+.camera-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 100px #02050ab3;
+  background: linear-gradient(
+    0deg,
+    #040a1399,
+    transparent 20%,
+    transparent 80%,
+    #040a1355
+  );
+}
+.camera-reticle {
+  position: absolute;
+  left: 28%;
+  top: 60%;
+  width: 44%;
+  height: 16%;
+  border: 1px solid #c7eaffae;
+  box-shadow:
+    0 0 25px #9bd3ff33,
+    inset 0 0 20px #c0e5ff15;
+  pointer-events: none;
+  z-index: 2;
+}
+.camera-reticle:before,
+.camera-reticle:after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 3px solid #dcf3ff;
+  clip-path: polygon(
+    0 0,
+    12% 0,
+    12% 5%,
+    1% 5%,
+    1% 28%,
+    0 28%,
+    0 0,
+    100% 0,
+    100% 28%,
+    99% 28%,
+    99% 5%,
+    88% 5%,
+    88% 0,
+    100% 0,
+    100% 100%,
+    88% 100%,
+    88% 95%,
+    99% 95%,
+    99% 72%,
+    100% 72%,
+    100% 100%,
+    0 100%,
+    0 72%,
+    1% 72%,
+    1% 95%,
+    12% 95%,
+    12% 100%,
+    0 100%
+  );
+}
+.scan-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10%;
+  height: 2px;
+  background: #d7f3ff;
+  box-shadow:
+    0 0 12px #85c6ff,
+    0 0 24px #85c6ff66;
+  animation: scan-sweep 2.7s ease-in-out infinite;
+}
+.camera-stage:not(.scanning) .scan-sweep {
+  display: none;
+}
+.camera-hud-top {
+  position: absolute;
+  top: 22px;
+  left: 25px;
+  right: 25px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 3;
+  pointer-events: none;
+  font: 9px Consolas;
+  color: #e3f1ff;
+  letter-spacing: 0.08em;
+  text-shadow: 0 1px 5px #000;
+}
+.camera-feed-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.camera-feed-tag:before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a8cde9;
+  box-shadow: 0 0 8px #acdfff;
+}
+.camera-feed-tag.live:before {
+  background: #abefc7;
+  box-shadow: 0 0 9px #abefc7;
+}
+.camera-hud-bottom {
+  position: absolute;
+  bottom: 17px;
+  left: 24px;
+  right: 24px;
+  z-index: 3;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  font: 8px Consolas;
+  color: #b5cfe8;
+  pointer-events: none;
+}
+.camera-source-note {
+  padding: 11px 18px;
+  background: #142030a8;
+  border-top: 1px solid #c9dff12b;
+  font-size: 9px;
+  color: #98b4d1;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+.camera-controls {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.camera-controls .btn {
+  font-size: 10px;
+  padding: 10px;
+  min-height: 42px;
+}
+.camera-controls .capture-button {
+  grid-column: 1/-1;
+  min-height: 45px;
+  font-size: 12px;
+}
+.camera-settings {
+  padding: 0 21px 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.camera-settings .field {
+  font-size: 10px;
+}
+.camera-settings label {
+  font-size: 9px;
+}
+.camera-settings select {
+  font-size: 10px;
+  padding: 10px;
+  min-height: 39px;
+}
+.camera-guidance {
+  margin: 0 21px 20px;
+  padding: 12px 14px;
+  font-size: 10px;
+  line-height: 1.8;
+  border: 1px solid #d4e5f52e;
+  border-radius: 9px;
+  background: #a1c5e80b;
+  color: #a4bdd8;
+}
+.camera-result {
+  padding: 23px;
+  position: sticky;
+  top: 22px;
+}
+.camera-result .eyebrow {
+  font-size: 8px;
+}
+.camera-result h2 {
+  font-size: 22px;
+}
+.plate-zoom-wrap {
+  position: relative;
+  margin: 25px 0 18px;
+  min-height: 120px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  border: 1px solid #d0e4fb44;
+  background: radial-gradient(ellipse, #627f9f1e, #09142380);
+  overflow: hidden;
+}
+.plate-zoom-wrap img {
+  max-width: 90%;
+  max-height: 110px;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 0 25px #dbeeff3d;
+  animation: plate-zoom 0.65s var(--ease) both;
+}
+.plate-placeholder {
+  font-size: 10px;
+  color: #829fbe;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.plate-placeholder .icon {
+  width: 23px;
+  height: 23px;
+}
+.recognized-plate {
+  padding: 15px;
+  border: 1px solid #d7e8fa6d;
+  background: linear-gradient(130deg, #dde5ef, #b7c1d0 55%, #e0e8f1);
+  color: #101820;
+  text-align: center;
+  border-radius: 9px;
+  font:
+    bold 31px/1.2 Consolas,
+    "Segoe UI",
+    sans-serif;
+  letter-spacing: 0.12em;
+  box-shadow:
+    inset 0 1px #fff,
+    0 0 20px #b8d8fa24;
+  min-height: 70px;
+  display: grid;
+  place-items: center;
+  overflow-wrap: anywhere;
+}
+.camera-result.verified .recognized-plate {
+  background: linear-gradient(#dff9e8, #99d9b6 52%, #d6f2e0);
+  border-color: #b8ffd6;
+  box-shadow: 0 0 27px #79efaa47;
+  color: #103b23;
+}
+.camera-result.denied .recognized-plate {
+  background: linear-gradient(#ffe2e7, #e49ca9 52%, #ffd1db);
+  border-color: #ffc1ce;
+  box-shadow: 0 0 27px #f57b9947;
+  color: #5b1a2b;
+}
+.scan-result-state {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 550;
+  margin-top: 19px;
+  color: #c4d9ef;
+}
+.scan-result-state .icon {
+  width: 20px;
+  height: 20px;
+}
+.verified .scan-result-state {
+  color: #b3efcd;
+}
+.denied .scan-result-state {
+  color: #ffb0be;
+}
+.scan-result-reason {
+  color: #a0b9d5;
+  font-size: 11px;
+  line-height: 1.9;
+  margin-top: 9px;
+}
+.scan-metadata {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+  margin-top: 22px;
+  border-top: 1px solid #cddff52b;
+  padding-top: 20px;
+}
+.scan-metadata small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7d9ab9;
+}
+.scan-metadata strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 6px;
+  color: #c7dff5;
+}
+.ocr-progress {
+  height: 3px;
+  background: #9fc8e61a;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 18px;
+}
+.ocr-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #d9f0ff;
+  box-shadow: 0 0 10px #abdfff;
+  transition: width 0.35s;
+}
+.scanner-error {
+  font-size: 11px;
+  color: #ffabbc;
+  border: 1px solid #ee9cb153;
+  background: #ec87a110;
+  padding: 13px;
+  border-radius: 9px;
+  margin-top: 15px;
+  line-height: 1.8;
+}
+.scanner-error:empty {
+  display: none;
+}
+.camera-result .btn {
+  width: 100%;
+  margin-top: 13px;
+}
+.scanner-readonly-label {
+  font-size: 9px;
+  color: #8aa5c5;
+  margin-top: 16px;
+  line-height: 1.8;
+}
+.camera-result .source-note {
+  font-size: 9px;
+}
+.camera-empty-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@keyframes steering {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes scan-sweep {
+  0%,
+  100% {
+    top: 7%;
+    opacity: 0.4;
+  }
+  50% {
+    top: 90%;
+    opacity: 1;
+  }
+}
+@keyframes plate-zoom {
+  from {
+    transform: scale(0.3) translateY(-40px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+@media (min-width: 1650px) {
+  .payments-layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .violation-table td {
+    font-size: 11px;
+    padding: 20px 14px;
+  }
+  .violation-type strong {
+    font-size: 12px;
+  }
+  .evidence-image {
+    width: 120px;
+    height: 65px;
+  }
+  .payment-feature {
+    min-height: 220px;
+  }
+  .auto-hero h1 {
+    font-size: 43px;
+  }
+  .world-canvas {
+    height: 530px;
+  }
+  .parking-world {
+    min-height: 690px;
+  }
+}
+@media (max-width: 1250px) {
+  .payments-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .payment-feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .payment-feature {
+    min-height: 187px;
+  }
+  .premium-bank-card {
+    right: 25px;
+    bottom: 30px;
+  }
+  .secure-payment > div:first-child {
+    max-width: 70%;
+  }
+  .dispute-photos {
+    right: 25px !important;
+  }
+  .payment-assurance {
+    padding: 13px;
+    font-size: 9px;
+  }
+  .summary-balance strong {
+    font-size: 22px;
+  }
+  .world-foot > span {
+    max-width: 270px;
+    line-height: 1.6;
+    font-size: 7px;
+  }
+  .zone-switch {
+    padding: 10px;
+    gap: 7px;
+  }
+  .world-zones {
+    padding: 11px 15px;
+    gap: 7px;
+  }
+  .zone-switch strong {
+    font-size: 9px;
+  }
+  .zone-index {
+    font-size: 9px;
+    padding-right: 6px;
+  }
+  .world-focus {
+    bottom: 147px;
+  }
+  .auto-overview-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+  .auto-hero h1 {
+    font-size: 33px;
+  }
+  .hero-stamp {
+    right: 20px;
+    bottom: 25px;
+    font-size: 10px;
+    opacity: 0.6;
+  }
+  .hero-stamp-p {
+    font-size: 50px;
+  }
+}
+@media (max-width: 1000px) {
+  .payments-layout {
+    grid-template-columns: 1fr;
+  }
+  .payments-sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .violation-summary {
+    grid-row: span 2;
+  }
+  .payment-assurance {
+    display: none;
+  }
+  .payment-tabs {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .payment-tab {
+    padding: 11px;
+    font-size: 11px;
+  }
+  .payment-feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .payment-feature {
+    padding: 18px;
+  }
+  .payment-feature h2 {
+    font-size: 16px;
+  }
+  .premium-bank-card {
+    right: -45px;
+    width: 145px;
+    height: 100px;
+    bottom: 30px;
+    opacity: 0.7;
+  }
+  .payment-feature p {
+    max-width: 180px;
+    font-size: 9px;
+  }
+  .dispute-photos {
+    right: -30px !important;
+    opacity: 0.65;
+  }
+  .world-canvas {
+    height: 440px;
+  }
+  .parking-world {
+    min-height: 611px;
+  }
+  .world-zones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .world-focus {
+    bottom: 205px;
+  }
+  .world-foot {
+    font-size: 7px;
+    gap: 6px;
+  }
+  .world-foot > span {
+    max-width: 210px;
+    font-size: 7px;
+  }
+  .world-header h2 {
+    font-size: 19px;
+  }
+  .world-legend {
+    gap: 7px;
+  }
+  .world-legend span {
+    font-size: 7px;
+  }
+  .camera-layout {
+    grid-template-columns: 1fr;
+  }
+  .camera-result {
+    position: static;
+  }
+  .camera-result .scan-metadata {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .auto-overview-bottom {
+    grid-template-columns: 1fr;
+  }
+  .hero-stamp {
+    display: none;
+  }
+  .payments-hero {
+    min-height: 180px;
+  }
+  .auto-hero-content {
+    max-width: 620px;
+  }
+  .sidebar .nav-group {
+    gap: 3px;
+  }
+  .nav-item {
+    padding: 9px;
+  }
+  .nav-item > .icon {
+    width: 25px;
+    height: 25px;
+  }
+}
+@media (max-width: 760px) {
+  .page {
+    padding-top: 18px;
+  }
+  .auto-hero {
+    min-height: 235px;
+    margin-bottom: 17px;
+    border-radius: 15px;
+    background-position: 63% center;
+  }
+  .auto-hero-content {
+    padding: 23px 22px;
+    max-width: 90%;
+  }
+  .auto-hero h1 {
+    font-size: 29px;
+    line-height: 1.15;
+  }
+  .auto-hero p {
+    font-size: 11px;
+    max-width: 340px;
+  }
+  .auto-hero .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+  }
+  .hero-actions {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .hero-actions .btn {
+    font-size: 10px;
+    padding: 9px 11px;
+  }
+  .auto-stats {
+    gap: 11px;
+    margin-bottom: 17px;
+  }
+  .stat-top {
+    font-size: 10px;
+  }
+  .stat-value {
+    font-size: 28px;
+  }
+  .stat-value small {
+    font-size: 9px;
+    max-width: 100px;
+    line-height: 1.5;
+  }
+  .auto-hero.overview-hero {
+    min-height: 232px;
+  }
+  .auto-overview-bottom {
+    gap: 17px;
+    margin-top: 17px;
+  }
+  .world-canvas {
+    height: 380px;
+  }
+  .parking-world {
+    min-height: 583px;
+    border-radius: 15px;
+  }
+  .world-header {
+    top: 19px;
+    left: 18px;
+    right: 18px;
+    gap: 10px;
+  }
+  .world-header h2 {
+    font-size: 16px;
+  }
+  .world-header .eyebrow {
+    font-size: 7px;
+    letter-spacing: 0.1em;
+  }
+  .world-header .badge {
+    font-size: 7px;
+    padding: 4px 6px;
+  }
+  .world-header .badge .live-dot {
+    margin-right: 3px;
+    width: 4px;
+    height: 4px;
+  }
+  .world-instructions {
+    font-size: 7px;
+    top: 86px;
+    left: 18px;
+  }
+  .world-instructions span {
+    padding: 0 4px;
+  }
+  .world-compass {
+    right: 20px;
+    top: 104px;
+    font-size: 7px;
+  }
+  .world-tools {
+    right: 12px;
+    top: 152px;
+    padding: 3px;
+  }
+  .world-tools button {
+    width: 27px;
+    height: 27px;
+    font-size: 18px;
+  }
+  .world-focus {
+    left: 13px;
+    right: 13px;
+    bottom: 207px;
+    padding: 11px 12px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+  .world-focus h3 {
+    font-size: 14px;
+  }
+  .world-focus p {
+    font-size: 8px;
+    max-width: 180px;
+  }
+  .world-focus .btn {
+    font-size: 8px;
+    padding: 7px;
+    min-height: 31px;
+  }
+  .world-focus .btn .icon {
+    display: none;
+  }
+  .world-focus .eyebrow {
+    font-size: 6px;
+  }
+  .world-zones {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+  .zone-switch {
+    padding: 11px 9px;
+  }
+  .zone-switch strong {
+    font-size: 9px;
+  }
+  .zone-switch small {
+    font-size: 8px;
+  }
+  .world-foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 11px 14px;
+    gap: 8px;
+  }
+  .world-foot > span {
+    grid-row: 2;
+    grid-column: 1/-1;
+    max-width: none;
+    font-size: 7px;
+  }
+  .world-foot .text-button {
+    font-size: 8px;
+  }
+  .world-legend {
+    gap: 10px;
+  }
+  .world-bay-detail {
+    right: 48px;
+    top: 135px;
+    width: 210px;
+    padding: 17px;
+  }
+  .payments-hero {
+    min-height: 204px;
+  }
+  .payments-hero .auto-hero-content {
+    padding: 24px 22px;
+    max-width: 100%;
+  }
+  .payments-hero h1 {
+    font-size: 28px;
+  }
+  .payments-hero p {
+    font-size: 10px;
+    max-width: 290px;
+    line-height: 1.85;
+  }
+  .payments-sidebar {
+    grid-template-columns: 1fr;
+  }
+  .violation-summary {
+    grid-row: auto;
+    padding: 17px;
+  }
+  .violation-summary h2 {
+    font-size: 17px;
+  }
+  .summary-balance {
+    grid-template-columns: 1fr 1fr;
+    margin: 16px 0;
+  }
+  .summary-balance strong {
+    font-size: 28px;
+  }
+  .summary-balance span {
+    font-size: 10px;
+  }
+  .violation-summary > .btn {
+    font-size: 12px;
+  }
+  .payment-tabs {
+    grid-template-columns: 1fr 1fr;
+    padding: 8px;
+    gap: 7px;
+  }
+  .payment-tab {
+    border: 1px solid #b2c8df2b;
+    border-radius: 7px;
+    padding: 11px;
+    font-size: 10px;
+    gap: 8px;
+  }
+  .payment-tab .icon {
+    width: 17px;
+    height: 17px;
+  }
+  .payment-tab:last-child {
+    border-bottom: 1px solid #b2c8df2b;
+  }
+  .violation-heading {
+    padding: 14px;
+    gap: 8px;
+  }
+  .violation-heading h2 {
+    font-size: 16px;
+    gap: 7px;
+  }
+  .violation-heading h2 .icon {
+    width: 19px;
+    height: 19px;
+  }
+  .status-filter {
+    padding: 7px;
+    gap: 5px;
+  }
+  .status-filter select {
+    font-size: 9px;
+    max-width: 94px;
+  }
+  .violation-table {
+    min-width: 800px;
+  }
+  .violation-table th {
+    font-size: 9px;
+  }
+  .violation-table td {
+    padding: 15px 10px;
+  }
+  .payment-feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .premium-bank-card {
+    right: 13px;
+    bottom: 29px;
+    width: 155px;
+    height: 106px;
+    opacity: 0.95;
+  }
+  .dispute-photos {
+    right: 0px !important;
+    opacity: 0.9;
+  }
+  .payment-feature {
+    padding: 21px;
+    min-height: 202px;
+  }
+  .payment-feature h2 {
+    font-size: 19px;
+  }
+  .payment-feature p {
+    font-size: 10px;
+    max-width: 200px;
+  }
+  .payment-feature .btn {
+    font-size: 10px;
+    max-width: 200px;
+  }
+  .secure-payment > div:first-child {
+    max-width: 75%;
+  }
+  .camera-layout {
+    gap: 16px;
+  }
+  .camera-panel-header {
+    padding: 15px;
+  }
+  .camera-panel-header h2 {
+    font-size: 16px;
+  }
+  .camera-settings {
+    padding: 0 15px 15px;
+    gap: 10px;
+  }
+  .camera-controls {
+    padding: 15px;
+    gap: 7px;
+  }
+  .camera-controls .btn {
+    font-size: 9px;
+    min-height: 39px;
+    padding: 8px 5px;
+  }
+  .camera-controls .btn .icon {
+    width: 13px;
+    height: 13px;
+  }
+  .camera-controls .capture-button {
+    font-size: 12px;
+  }
+  .camera-source-note {
+    padding: 10px 13px;
+    font-size: 7px;
+    line-height: 1.6;
+  }
+  .camera-guidance {
+    margin: 0 15px 15px;
+    font-size: 9px;
+  }
+  .camera-result {
+    padding: 22px;
+  }
+  .camera-result .scan-metadata {
+    grid-template-columns: 1fr 1fr;
+  }
+  .camera-hud-top {
+    top: 18px;
+    left: 20px;
+    right: 20px;
+    font-size: 7px;
+  }
+  .camera-hud-bottom {
+    font-size: 6px;
+    left: 20px;
+    right: 20px;
+  }
+  .camera-stage {
+    aspect-ratio: 4/3;
+  }
+  .camera-stage:after {
+    inset: 11px;
+  }
+  .camera-result h2 {
+    font-size: 21px;
+  }
+  .camera-result .recognized-plate {
+    font-size: 32px;
+  }
+  .camera-settings .field select {
+    font-size: 9px;
+  }
+  .login:before {
+    background-position: 70% center;
+  }
+  .login-story h1 {
+    font-size: 46px;
+  }
+  .login-card {
+    border-color: #dbe9f568;
+  }
+  .sidebar {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .shell.nav-open .sidebar {
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+@media (min-width: 761px) {
+  .sidebar {
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+@media (max-width: 390px) {
+  .world-header .badge {
+    display: none;
+  }
+  .auto-hero h1 {
+    font-size: 27px;
+  }
+  .auto-hero-content {
+    max-width: 100%;
+  }
+  .summary-balance strong {
+    font-size: 26px;
+  }
+  .premium-bank-card {
+    right: -30px;
+    opacity: 0.7;
+  }
+  .world-canvas {
+    height: 365px;
+  }
+  .world-focus {
+    bottom: 208px;
+  }
+  .world-focus p {
+    max-width: 154px;
+  }
+  .world-zones {
+    gap: 7px;
+  }
+  .zone-switch {
+    padding: 10px 7px;
+    gap: 7px;
+  }
+  .zone-switch strong {
+    font-size: 8px;
+  }
+  .camera-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .camera-controls .btn:nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .camera-settings {
+    grid-template-columns: 1fr;
+  }
+  .camera-stage {
+    aspect-ratio: 4/3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-sweep,
+  .loading-steering {
+    animation: none !important;
+  }
+  .plate-zoom-wrap img {
+    animation: none !important;
+  }
+  .zone-switch:hover {
+    transform: none;
+  }
+}
+
+/* Evidence and financial states remain readable over the automotive photography. */
+.violation-main {
+  background: linear-gradient(125deg, #788ca321, #192333e8 65%), #151d28ee;
+}
+.violation-table th {
+  font-size: 11px;
+}
+.violation-table td {
+  font-size: 11px;
+}
+.violation-type strong {
+  font-size: 12px;
+}
+.fine-badge.status-unpaid,
+.fine-badge.status-overdue {
+  color: #ff9eaa;
+  border-color: #fa829473;
+  background: linear-gradient(#d5697d28, #a63c501c);
+  box-shadow: 0 0 14px #f46b8622;
+}
+.fine-badge.status-paid {
+  color: #a6efbf;
+  border-color: #96e9b16b;
+  background: linear-gradient(#6ad68c24, #3d8a5915);
+  box-shadow: 0 0 14px #8decab1b;
+}
+.fine-badge.status-cancelled {
+  color: #a6b4c9;
+  border-color: #a7c2de35;
+  background: #a0bed10c;
+}
+.fine-badge.status-under_review {
+  color: #e8c78f;
+  border-color: #e5c17b52;
+  background: #e5c17b0d;
+}
+.sidebar .nav-item > .icon {
+  background:
+    linear-gradient(#111b2b66, #172536c9),
+    url("/parknova/assets/scan-car-example.png") center 60%/62px auto;
+  border-color: #d4e3f24f;
+  padding: 4px;
+  color: #eaf4ff;
+}
+.stat {
+  background:
+    linear-gradient(120deg, #101827e8, #26364e87),
+    url("/parknova/assets/silver-garage.png") 72% 55% / cover;
+}
+@media (max-width: 760px) {
+  .violation-table th {
+    font-size: 10px;
+  }
+  .violation-table td {
+    font-size: 10px;
+  }
+  .violation-type strong {
+    font-size: 11px;
+  }
+}

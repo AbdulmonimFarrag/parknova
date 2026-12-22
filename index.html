@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071411" />
+    <meta
+      name="description"
+      content="Smart Campus Parking. Your campus, connected. Vehicles, digital permits, guest visits and live parking in one place."
+    />
+    <title>Smart Campus Parking</title>
+    <link rel="icon" href="/parknova/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/parknova/style.css" />
+    <link rel="stylesheet" href="/parknova/silver.css" />
+    <link rel="stylesheet" href="/parknova/campus-original.css" />
+    <link rel="stylesheet" href="/parknova/refinements.css" />
+    <script src="/parknova/effects.js" defer></script>
+    <script src="/parknova/app.js" defer></script>
+    <script src="/parknova/camera-scan.js" defer></script>
+    <script src="/parknova/automotive.js" defer></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/parknova/vendor/campus-three/three.module.js",
+          "three/addons/": "/parknova/vendor/campus-three/addons/"
+        }
+      }
+    </script>
+    <script type="module" src="/parknova/campus-adapter.js"></script>
+  </head>
+  <body>
+    <canvas id="atmosphere" aria-hidden="true"></canvas>
+    <div class="ambient-grid" aria-hidden="true"></div>
+    <svg class="filter-defs" aria-hidden="true">
+      <defs>
+        <filter id="liquid-refraction">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".009 .012"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feGaussianBlur in="noise" stdDeviation="2" result="smooth" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="smooth"
+            scale="9"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+    <div id="app">
+      <div class="boot">
+        <div class="boot-mark">P<span>•</span></div>
+        <p>Connecting your campus<span class="loading-dots">…</span></p>
+      </div>
+    </div>
+    <div id="toasts" role="status" aria-live="polite"></div>
+    <dialog id="modal" aria-labelledby="modal-title"></dialog>
+    <div id="palette" hidden></div>
+  </body>
+</html>

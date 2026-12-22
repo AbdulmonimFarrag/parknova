@@ -1,0 +1,44 @@
+{
+  "references": [
+    {
+      "file": "Class_Diagrams1.drawio",
+      "sha256": "96a83a867e10f06b71f274f5cfd5413f407a994607351285b8c29d69d72fb0a0",
+      "matches_original_diagram_baseline": true
+    },
+    {
+      "file": "Phase 2 (1).docx",
+      "sha256": "fbcfffb9e7ca97274c01ad9cb075d3ce7ca2fd9a6ea2007820adf46d634a0c30",
+      "matches_original_diagram_baseline": true
+    },
+    {
+      "file": "use_case_diagram1.drawio",
+      "sha256": "22582691c6811d6876a1544bb11074306c64bf41a1dfb0aaf36509e9a1039c0f",
+      "matches_original_diagram_baseline": true
+    },
+    {
+      "file": "Sequence Diagrams1.drawio",
+      "sha256": "68abb34a12a842d17587ac76d84d0433859e8e335f184031a3f5b2093e558e65",
+      "matches_original_diagram_baseline": true
+    },
+    {
+      "file": "Activity Diagrams1.drawio",
+      "sha256": "76f422b996f501c94e56920658c168a7142db28a53c6c2613b9ca14054c13a62",
+      "matches_original_diagram_baseline": true
+    },
+    {
+      "file": "State Transmission Diagrams.drawio",
+      "sha256": "a7f0c4ecaa935c405d80d4aee72194c8095a7554dd429d6797c05e1bc09e856a",
+      "matches_original_diagram_baseline": true
+    },
+    {
+      "file": "Elicitation document-1.pdf",
+      "sha256": "e3655557a27a3cee49018eb43e958fcc884ee539ce914183b8b3daec676ffa3e"
+    },
+    {
+      "file": "Software_Testing_and_JUnit.pptx",
+      "sha256": "c93072583ab5ca80d83a4588a0fa30ac6ceb20fe7f3ec0fc6e429b37b98df089"
+    }
+  ],
+  "original_tests": 138,
+  "acceptance_plans": 23
+}

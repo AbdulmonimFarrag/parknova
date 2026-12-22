@@ -1,0 +1,186 @@
+/* Original campus composition, fitted to this application's layout. */
+.original-campus .world-canvas {
+  height: 720px;
+  position: relative;
+  inset: auto;
+}
+.original-campus .world-header {
+  top: 20px;
+  right: auto;
+  max-width: 43%;
+}
+.original-campus .world-header h2 {
+  font-size: 16px;
+  background: #141a20b0;
+  padding: 12px 16px;
+  border: 1px solid #d2d9e54d;
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+}
+.original-campus .world-header .eyebrow {
+  display: none;
+}
+.original-campus .c3d-hud {
+  top: 20px;
+  right: 18px;
+}
+.original-campus .c3d-keys {
+  display: none;
+}
+.original-campus.world-ready .world-loading {
+  display: none;
+}
+.original-campus .world-focus {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  margin: 0 20px 12px;
+}
+.original-campus .world-zones {
+  position: relative;
+}
+.original-campus .c3d-labels .c3l {
+  max-width: 280px;
+  padding: 9px 13px;
+  gap: 8px;
+}
+.original-campus .c3l-t b {
+  font-size: 13px;
+}
+.original-campus .c3l-chip {
+  font-size: 11px;
+}
+.original-campus .c3l-ic {
+  width: 25px;
+}
+.original-campus .c3l-ic svg {
+  width: 24px;
+}
+.original-campus .world-foot {
+  gap: 12px;
+}
+/* Flip only the photograph layer, keeping text and form readable. */
+.login:before {
+  transform: scaleX(-1);
+}
+.login:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #060a1170, transparent 65%);
+}
+.login-orbit {
+  display: none;
+}
+/* Each section gets its own photographic subject. */
+body {
+  background-image:
+    linear-gradient(#090c12c9, #090c12ed), url("/assets/campus-arrival.png");
+}
+.auto-hero {
+  background-image:
+    linear-gradient(90deg, #090f18f5 10%, #090f1866 65%, #090f1833),
+    url("/assets/garage-collection.png");
+}
+.auto-hero.fines-hero {
+  background-image:
+    linear-gradient(90deg, #090f18f5 10%, #090f1844),
+    url("/assets/silver-garage.png");
+}
+.auto-hero.map-hero,
+.auto-hero.scanner-hero {
+  background-image:
+    linear-gradient(90deg, #090f18f5 10%, #090f1844),
+    url("/assets/campus-arrival.png");
+}
+.stat,
+.auto-icon,
+.quick-action .auto-icon {
+  background-image:
+    linear-gradient(#111925aa, #11192577), url("/assets/garage-collection.png");
+}
+.stat:nth-child(2),
+.quick-action:nth-child(2) .auto-icon {
+  background-image:
+    linear-gradient(#111925aa, #11192577), url("/assets/campus-arrival.png");
+}
+.stat:nth-child(3) {
+  background-image:
+    linear-gradient(#111925aa, #11192577), url("/assets/silver-garage.png");
+}
+.stat:nth-child(4),
+.quick-action:nth-child(3) .auto-icon {
+  background-image:
+    linear-gradient(#111925aa, #11192577), url("/assets/payment-detail.png");
+}
+.payment-feature {
+  background-image:
+    linear-gradient(90deg, #101923e6, #10192344),
+    url("/assets/payment-detail.png");
+}
+.dispute-feature {
+  background-image:
+    linear-gradient(90deg, #101923ed, #10192355),
+    url("/assets/campus-arrival.png");
+}
+.auto-permit .digital-card,
+.digital-card {
+  background-image:
+    linear-gradient(90deg, #101923d9, #10192333),
+    url("/assets/garage-collection.png");
+}
+.gate-diagram {
+  background-image:
+    linear-gradient(#10192366, #10192399), url("/assets/campus-arrival.png");
+}
+.dispute-photos span {
+  background-image:
+    linear-gradient(#789cce11, #0a142922), url("/assets/campus-arrival.png");
+}
+.sidebar .nav-item > .icon {
+  background-image:
+    linear-gradient(#111b2b66, #172536c9), url("/assets/garage-collection.png");
+}
+.sidebar .nav-item:nth-child(even) > .icon {
+  background-image:
+    linear-gradient(#111b2b66, #172536c9), url("/assets/campus-arrival.png");
+}
+@media (min-width: 1700px) {
+  .original-campus .world-canvas {
+    height: 820px;
+  }
+  .original-campus .c3d-keys {
+    display: block;
+  }
+}
+@media (max-width: 700px) {
+  .original-campus .world-canvas {
+    height: 570px;
+  }
+  .original-campus .world-header {
+    max-width: 55%;
+    left: 12px;
+  }
+  .original-campus .world-header h2 {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .original-campus .c3d-hud {
+    right: 10px;
+  }
+  .original-campus .c3d-hud button {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .original-campus .c3l {
+    transform-origin: center;
+    zoom: 0.72;
+  }
+  .original-campus .world-focus {
+    margin: 0 12px 12px;
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "source": "Phase 2 (1).docx, Section 10",
+  "plans": [
+    {
+      "id": "AT-01",
+      "requirement": "FR1 – Register new user",
+      "objective": "Verify that a user who is associated with the university can create his/her account and register a vehicle with all necessary details.",
+      "preconditions": "Precondition :  user   is   on   the   registration   page   and   is   not   registered   yet ;  university   ID   exists   in   the   university   records .  Inputs :  full   name  \" Sara   Ahmed   Ali \",  university   ID  20255078,  make   Toyota ,  model   Corolla ,  color   White ,  plate  \" أ   ب   ج  1234\".",
+      "expected": "The record is saved in the database; the message \"Registration Successful\" is displayed; the new user and vehicle appear in the administration system's registration records."
+    },
+    {
+      "id": "AT-02",
+      "requirement": "FR1 – Register new user",
+      "objective": "Verify that registration fails if any detail is missing or if the provided university ID is incorrect.",
+      "preconditions": "Precondition: user is on the registration page. Inputs: (a) all fields filled but plate number left empty; (b) all fields filled with university ID 99999999, which does not exist.",
+      "expected": "No record is saved in both cases; an error message names the missing field (a) or says the university ID is invalid (b); the user stays on the registration page with the entered data kept."
+    },
+    {
+      "id": "AT-03",
+      "requirement": "FR2 – Register a digital permit",
+      "objective": "Verify that the registered user can send a permit request with the license document attached to it.",
+      "preconditions": "Precondition: user is registered and logged in, with no active or pending permit. Input: clear PDF of the vehicle license (license.pdf, 1 MB) uploaded, then Submit clicked.",
+      "expected": "The file is saved; the application status is \"Pending Verification\"; the message \"Your request has been received and will be reviewed within 24 hours.\" is displayed."
+    },
+    {
+      "id": "AT-04",
+      "requirement": "FR2 – Register a digital permit",
+      "objective": "Verify that a permit request cannot be sent without an attached document.",
+      "preconditions": "Precondition: user is on the permit request page. Inputs: (a) Submit clicked with no file; (b) a .exe file uploaded.",
+      "expected": "Submission is blocked in both cases; an error message asks for an image or PDF of the license document; no application is created."
+    },
+    {
+      "id": "AT-05",
+      "requirement": "FR2 – Register a digital permit",
+      "objective": "Verify the 24-hour admin verification check for issuing/denying a permit.",
+      "preconditions": "Precondition: application from AT-03 is \"Pending Verification\". Inputs: (a) the administration system approves it within 24 hours; (b) a second application is rejected with reason \"Unclear document\".",
+      "expected": "No permit is issued while the status is pending. (a) Status becomes \"Issued\" and the digital permit appears in the user's account. (b) Status becomes \"Rejected\", the reason is shown to the user, and no permit is issued."
+    },
+    {
+      "id": "AT-06",
+      "requirement": "FR3 – Track live available spaces",
+      "objective": "Verify that the live counter is reduced after the vehicle enters the lot.",
+      "preconditions": "Precondition: Lot A shows 50 available spaces on the dashboard. Input: a vehicle triggers the entry gate sensor of Lot A.",
+      "expected": "The dashboard counter for Lot A changes to 49 without the user refreshing the page."
+    },
+    {
+      "id": "AT-07",
+      "requirement": "FR3 – Track live available spaces",
+      "objective": "Verify that the live counter increases if the vehicle leaves and frees a parking space.",
+      "preconditions": "Precondition: Lot A shows 49 available spaces. Input: a vehicle leaves Lot A and triggers the exit gate sensor.",
+      "expected": "The dashboard counter for Lot A changes to 50 without the user refreshing the page."
+    },
+    {
+      "id": "AT-08",
+      "requirement": "FR3 – Track live available spaces",
+      "objective": "Verify the boundary case if the lot is full (A08, C03).",
+      "preconditions": "Precondition: Lot A shows 1 available space. Inputs: one vehicle enters; then a second vehicle reaches the gate.",
+      "expected": "The counter shows 0 and Lot A is marked \"Full\"; the counter never goes below 0; normal entry for the second vehicle is stopped."
+    },
+    {
+      "id": "AT-09",
+      "requirement": "FR4 – Electronic gate integration",
+      "objective": "Verify that the gate automatically opens for a valid vehicle.",
+      "preconditions": "Precondition: user is registered, has an issued digital permit, and the vehicle is the active vehicle. Input: the ANPR camera scans the plate at the entry gate.",
+      "expected": "The system confirms registration and permit, sends the open signal, and the barrier opens; the entry is saved in the gate log with plate, time and gate ID."
+    },
+    {
+      "id": "AT-10",
+      "requirement": "FR4 – Electronic gate integration",
+      "objective": "Verify that the gate will remain closed if the vehicle details are not correct (BR-7).",
+      "preconditions": "Inputs: (a) plate of an unregistered vehicle; (b) plate of a registered user whose permit has expired.",
+      "expected": "No open signal is sent and the barrier stays closed; the Security Guard is alerted to handle the vehicle manually; the attempt is saved in the gate log."
+    },
+    {
+      "id": "AT-11",
+      "requirement": "FR5 – Manage visitors and guests",
+      "objective": "Verify that the host can request a guest pass for a future date and that the pass is issued once the Administration system approves it.",
+      "preconditions": "Precondition: host is logged in; Lot V has 10 free spaces for the chosen time. Inputs: guest email, guest plate, national ID, host email, reason \"Research meeting\", date tomorrow, 10:00–14:00.",
+      "expected": "The request is saved with status \"Pending\" and the host is told it was received. After the Administration system approves it, the status becomes \"Approved\", one space is withheld from general availability from 10:00 to 14:00 (Lot V shows 9 for that time), the guest receives an email with a one-time QR code, and the host is notified."
+    },
+    {
+      "id": "AT-12",
+      "requirement": "FR5 – Manage visitors and guests",
+      "objective": "Verify that no guest pass is generated if a detail is missing or if the request is rejected.",
+      "preconditions": "Precondition: host is on the guest management page. Inputs: (a) all fields filled except the guest's national ID; (b) a complete request that the Administration system rejects with a reason.",
+      "expected": "No pass and no QR code are generated and no space is withheld. (a) An error message names the missing field and no email is sent. (b) The status becomes \"Rejected\" and the host is notified with the reason."
+    },
+    {
+      "id": "AT-13",
+      "requirement": "FR6 – Rule enforcement and fines",
+      "objective": "Verify that the Enforcement Officer can log a violation report and the owner is notified of it.",
+      "preconditions": "Precondition: officer is logged in to the mobile portal; plate belongs to a registered user. Inputs: plate number, violation type \"Parked in unassigned zone\", photo attached; report saved.",
+      "expected": "The violation is saved; its penalty code is linked to the owner's account; the owner receives a citation receipt by email; the fine appears in the owner's account as \"Unpaid\"."
+    },
+    {
+      "id": "AT-14",
+      "requirement": "FR6 – Rule enforcement and fines",
+      "objective": "Verify that an incomplete violation report is not accepted by the system.",
+      "preconditions": "Precondition: officer is on the violation form. Inputs: (a) no photo attached; (b) violation type not selected.",
+      "expected": "The report is not saved in both cases; an error message names the missing item; no fine is issued and no email is sent."
+    },
+    {
+      "id": "AT-15",
+      "requirement": "FR7 – Recognize a registered user (SSO)",
+      "objective": "Verify that a previous user can log into the portal without error.",
+      "preconditions": "Precondition: account from AT-01 exists. Input: user signs in with valid university SSO credentials.",
+      "expected": "The user enters the portal with no error messages; the dashboard shows the user's own name, vehicles and permit status."
+    },
+    {
+      "id": "AT-16",
+      "requirement": "FR7 – Recognize a registered user (SSO)",
+      "objective": "Verify that an unregistered individual is not allowed to enter the portal.",
+      "preconditions": "Precondition: valid SSO account with no SCPS profile. Input: the person signs in.",
+      "expected": "No dashboard data is shown; the person is sent to the registration page with a message to register first."
+    },
+    {
+      "id": "AT-17",
+      "requirement": "FR8 – Register a backup car",
+      "objective": "Verify that a user can register a second backup car.",
+      "preconditions": "Precondition: user has 1 registered vehicle (car A, active). Input: user adds car B with valid details.",
+      "expected": "Car B is saved; the account shows 2 vehicles; car A stays active and car B is marked inactive."
+    },
+    {
+      "id": "AT-18",
+      "requirement": "FR8 – Register a backup car",
+      "objective": "Verify that a third car cannot be registered (BR-1).",
+      "preconditions": "Precondition: user already has 2 registered vehicles. Input: user tries to add car C.",
+      "expected": "Car C is not saved; a message says the maximum of 2 vehicles is reached; the account still shows 2 vehicles."
+    },
+    {
+      "id": "AT-19",
+      "requirement": "FR8 – Register a backup car",
+      "objective": "Verify that there can only be one active vehicle at any one time.",
+      "preconditions": "Precondition: car A is active and car B is inactive. Input: user sets car B as active, then car B and car A each arrive at the gate.",
+      "expected": "Car B becomes active and car A becomes inactive automatically; the gate opens for car B only; car A is treated as not permitted."
+    },
+    {
+      "id": "AT-20",
+      "requirement": "FR9 – Paying fines",
+      "objective": "Verify that a user can pay off an outstanding fine.",
+      "preconditions": "Precondition: user has one unpaid fine of 200 EGP from AT-13. Input: user opens the payment portal and enters test card details from the payment gateway's test mode.",
+      "expected": "The portal shows 200 EGP automatically without the user typing the amount; payment succeeds; the fine status becomes \"Paid\"; a detailed receipt is emailed to the user."
+    },
+    {
+      "id": "AT-21",
+      "requirement": "FR9 – Paying fines",
+      "objective": "Verify that a failed payment leaves the fine untouched.",
+      "preconditions": "Precondition: same unpaid fine of 200 EGP. Input: a test card that the gateway declines.",
+      "expected": "An error message says the payment failed; the fine stays \"Unpaid\" with 200 EGP due; no receipt is sent."
+    },
+    {
+      "id": "AT-22",
+      "requirement": "FR10 – Digital waitlist",
+      "objective": "Verify that a user can enter the waitlist of a full parking lot.",
+      "preconditions": "Precondition: Lot B is marked \"Full\"; the waitlist is empty. Input: user taps \"Join Waitlist\".",
+      "expected": "The user is added to the queue; the screen shows waitlist position 1; a confirmation notification is sent to the user."
+    },
+    {
+      "id": "AT-23",
+      "requirement": "FR10 – Digital waitlist",
+      "objective": "Verify that only the first individual in the queue gets notified about one free space.",
+      "preconditions": "Precondition: user U1 is at position 1 and user U2 is at position 2 in the Lot B waitlist. Input: one space in Lot B becomes free.",
+      "expected": "Only U1 receives the alert that a space is available; U2 receives no alert and moves to position 1."
+    }
+  ]
+}
